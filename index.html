@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio Factura</title>
+    <style type="text/css">
+        #lista {
+            border: 5px solid black;
+            border-radius: 10px;
+            width: 30%;
+            height: 340px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            overflow: auto; 
+            margin-top: 15px;
+        }
+        
+        h1 {
+            color: black;
+            font-size: 70px;
+        }
+    </style>
+    <script type="text/javascript">
+        function añadirConcepto() {
+            var inputConcepto = document.getElementById("concepto");
+            var inputImporte = document.getElementById("importe");
+            
+            var concepto = inputConcepto.value;
+            var importe = parseFloat(inputImporte.value);
+
+            if (concepto == "" || isNaN(importe)) {
+                alert("Por favor, introduce un concepto y un importe válido.");
+                return;
+            }
+
+            var lista = document.getElementById("lista");
+            lista.innerHTML = lista.innerHTML + concepto + "<br>";
+
+            var h1Total = document.getElementById("total");
+            var totalActual = parseFloat(h1Total.innerHTML); 
+            var nuevoTotal = totalActual + importe;
+            h1Total.innerHTML = nuevoTotal;
+
+            inputConcepto.value = "";
+            inputImporte.value = "";
+            inputConcepto.focus(); 
+        }
+    </script>
+</head>
+<body>
+    <label for="concepto">Concepto:</label>
+    <input type="text" id="concepto" name="concepto">
+    <label for="importe">Importe:</label>
+    <input type="number" step="any" id="importe" name="importe">
+    <button onclick="añadirConcepto()">Añadir</button>
+    <button onclick="location.reload()">Limpiar Factura</button>
+    <div id="lista"></div>
+    <h1><span id="total">0</span></h1>
+
+</body>
+</html>
